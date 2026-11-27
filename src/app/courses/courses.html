@@ -1,0 +1,84 @@
+<section class="card">
+  <h2 class="card-title">📌 Cours 1 — Liaisons de base</h2>
+
+  <h1>{{ pageTitle }}</h1>
+
+  <button class="btn btn-primary" (click)="rename()">✏️ Renommer</button>
+
+  <button class="btn btn-danger" [disabled]="!canDelete">🗑️ Supprimer</button>
+
+  <div class="legend">
+    <span class="badge badge-blue">{{ '{{' }} valeur {{ '}}' }} Interpolation — TS → vue</span>
+    <span class="badge badge-green">[prop] Property binding — TS → vue</span>
+    <span class="badge badge-orange">(event) Event binding — vue → TS</span>
+  </div>
+</section>
+
+<section class="card">
+  <h2 class="card-title">📋 Cours 2 — Liste &amp; état vide</h2>
+
+  <div class="actions">
+    <button class="btn btn-danger" (click)="clearCourses()">🗑️ Vider la liste</button>
+    <button class="btn btn-primary" (click)="resetCourses()">🔄 Réinitialiser</button>
+  </div>
+
+  @if (courses.length === 0) {
+  <p class="empty">📭 Aucun cours pour l'instant</p>
+  } @else {
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Titre (uppercase pipe)</th>
+        <th>Échéance (date pipe)</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (course of courses; track course.id) {
+      <tr>
+        <!-- COURS 3 — Pipes : formatage sans modifier la donnée -->
+        <td><code>{{ course.code }}</code></td>
+        <td>{{ course.title | uppercase }}</td>
+        <td>{{ course.dueDate | date:'dd/MM/yyyy' }}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  }
+</section>
+
+
+<section class="card">
+  <h2 class="card-title">🔧 Cours 3 — Pipes de formatage</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Template</th>
+        <th>Valeur source</th>
+        <th>Affichage</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>date:'dd/MM/yyyy'</code></td>
+        <td>'2026-11-15'</td>
+        <td>15/11/2026</td>
+      </tr>
+      <tr>
+        <td><code>uppercase</code></td>
+        <td>'Lire le cours'</td>
+        <td>LIRE LE COURS</td>
+      </tr>
+      <tr>
+        <td><code>currency:'EUR'</code></td>
+        <td>49.9</td>
+        <td>49,90 €</td>
+      </tr>
+      <tr>
+        <td><code>json</code></td>
+        <td>objet</td>
+        <td>JSON brut (debug)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
