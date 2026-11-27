@@ -1,0 +1,27 @@
+<div class="product-card" [class.out-of-stock]="produit().stock === 0">
+  <div class="product-image">{{ produit().image }}</div>
+
+  <div class="product-info">
+    <h3 class="product-name">{{ produit().name | uppercase }}</h3>
+    <p class="product-desc">{{ produit().description }}</p>
+    <span class="product-cat">{{ produit().category }}</span>
+  </div>
+
+  <div class="product-footer">
+    <span class="product-price">{{ produit().price | currency:'EUR':'symbol' }}</span>
+
+    @if (produit().stock > 0) {
+      <span class="stock-badge in">✅ Stock : {{ produit().stock }}</span>
+    } @else {
+      <span class="stock-badge out">❌ Rupture</span>
+    }
+
+    <button
+      class="btn-add"
+      [disabled]="produit().stock === 0"
+      (click)="onAdd()"
+    >
+      🛒 Ajouter au panier
+    </button>
+  </div>
+</div>

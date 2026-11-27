@@ -1,0 +1,41 @@
+<section class="catalogue-page">
+
+  <!-- En-tête + filtres -->
+  <div class="toolbar">
+    <h2 class="page-title">🛍️ Catalogue Produits (Composant Parent)</h2>
+
+    <div class="filters">
+      <input
+        class="search-input"
+        type="search"
+        placeholder="Rechercher un produit…"
+        [value]="searchTerm()"
+        (input)="updateSearch($any($event.target).value)"
+      />
+
+      <select class="cat-select" [value]="selectedCat()" (change)="updateCat($any($event.target).value)">
+        @for (cat of categories(); track cat) {
+          <option [value]="cat">{{ cat }}</option>
+        }
+      </select>
+    </div>
+
+    <span class="result-count">{{ filtered().length }} produit(s) trouvé(s)</span>
+  </div>
+
+  <!-- Grille utilisant le composant Enfant : ProductComponent -->
+  @if (filtered().length === 0) {
+    <p class="empty">😕 Aucun produit ne correspond à votre recherche.</p>
+  } @else {
+    <div class="product-grid">
+      @for (product of filtered(); track product.id) {
+        <!-- Parent ➔ Enfant via [produit] | Enfant ➔ Parent via (addToCart) -->
+        <app-product
+          [produit]="product"
+          (addToCart)="onAddToCart($event)"
+        />
+      }
+    </div>
+  }
+
+</section>

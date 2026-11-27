@@ -1,0 +1,73 @@
+<section class="panier-page">
+  <div class="panier-header">
+    <h2>🛒 Mon Panier</h2>
+    <span class="badge">{{ totalItems() }} article(s)</span>
+  </div>
+
+  @if (items().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">🛍️</div>
+      <h3>Votre panier est vide</h3>
+      <p>Découvrez notre catalogue et ajoutez vos articles préférés !</p>
+      <a routerLink="/catalogue" class="btn btn-primary">Voir le catalogue</a>
+    </div>
+  } @else {
+    <div class="panier-content">
+      <div class="table-wrapper">
+        <table class="panier-table">
+          <thead>
+            <tr>
+              <th>Produit</th>
+              <th>Prix unitaire</th>
+              <th>Quantité</th>
+              <th>Sous-total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of items(); track item.product.id) {
+              <tr>
+                <td class="cell-product">
+                  <span class="product-emoji">{{ item.product.image }}</span>
+                  <div>
+                    <strong>{{ item.product.name }}</strong>
+                    <span class="cat-pill">{{ item.product.category }}</span>
+                  </div>
+                </td>
+                <td>{{ item.product.price | currency:'EUR':'symbol' }}</td>
+                <td>
+                  <div class="qty-control">
+                    <button (click)="decrement(item.product.id)">−</button>
+                    <span>{{ item.quantity }}</span>
+                    <button (click)="increment(item.product.id)">+</button>
+                  </div>
+                </td>
+                <td class="subtotal">
+                  {{ item.product.price * item.quantity | currency:'EUR':'symbol' }}
+                </td>
+                <td>
+                  <button class="btn-delete" (click)="remove(item.product.id)" title="Supprimer">🗑️</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panier-summary">
+        <h3>Récapitulatif de la commande</h3>
+        <div class="summary-line">
+          <span>Nombre total d'articles :</span>
+          <strong>{{ totalItems() }}</strong>
+        </div>
+        <div class="summary-line total-line">
+          <span>Total à payer :</span>
+          <span class="total-price">{{ totalPrice() | currency:'EUR':'symbol' }}</span>
+        </div>
+
+        <button class="btn btn-success btn-block">✅ Valider la commande</button>
+        <button class="btn btn-danger btn-block" (click)="clear()">🗑️ Vider le panier</button>
+      </div>
+    </div>
+  }
+</section>

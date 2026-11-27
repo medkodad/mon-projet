@@ -1,0 +1,101 @@
+:host { display: block; }
+
+.catalogue-page { padding: 1.5rem; font-family: 'Segoe UI', sans-serif; }
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.5rem;
+}
+.page-title { margin: 0; font-size: 1.4rem; color: #1a237e; flex: 1 1 100%; }
+.filters { display: flex; gap: .5rem; flex: 1; }
+.search-input, .cat-select {
+  padding: .45rem .75rem;
+  border: 1px solid #c5cae9;
+  border-radius: 8px;
+  font-size: .9rem;
+}
+.search-input { flex: 1; }
+.result-count { font-size: .82rem; color: #888; margin-left: auto; }
+
+/* Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+.product-card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.product-card.out-of-stock { opacity: .6; }
+
+.product-image {
+  font-size: 3.5rem;
+  text-align: center;
+  padding: 1.2rem;
+  background: #e8eaf6;
+}
+
+.product-info { padding: .75rem 1rem; flex: 1; }
+.product-name { margin: 0 0 .3rem; font-size: .95rem; color: #1a237e; }
+.product-desc { font-size: .78rem; color: #666; margin: 0 0 .4rem; }
+.product-cat  {
+  display: inline-block;
+  font-size: .72rem;
+  background: #e8eaf6;
+  color: #3949ab;
+  padding: .15rem .5rem;
+  border-radius: 20px;
+}
+
+.product-footer {
+  padding: .75rem 1rem;
+  border-top: 1px solid #eee;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+}
+.product-price { font-weight: 700; color: #1a237e; font-size: 1rem; flex: 1; }
+
+.stock-badge {
+  font-size: .72rem;
+  padding: .15rem .45rem;
+  border-radius: 20px;
+}
+.stock-badge.in  { background: #e8f5e9; color: #2e7d32; }
+.stock-badge.out { background: #ffebee; color: #c62828; }
+
+.btn-add {
+  width: 100%;
+  margin-top: .3rem;
+  padding: .4rem;
+  background: #3949ab;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .85rem;
+  transition: background .2s;
+}
+.btn-add:hover:not(:disabled) { background: #1a237e; }
+.btn-add:disabled { background: #bdbdbd; cursor: not-allowed; }
+
+.empty {
+  text-align: center;
+  padding: 2rem;
+  color: #aaa;
+  border: 2px dashed #ddd;
+  border-radius: 10px;
+}
