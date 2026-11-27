@@ -1,0 +1,74 @@
+<!-- ══════════════════════════════════════════
+     COURS 5 — Signals : état réactif
+     ══════════════════════════════════════════ -->
+<section class="card">
+  <h2 class="card-title">⚡ Cours 5 — Signals &amp; computed()</h2>
+
+  <!-- Compteurs computed() -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-num">{{ count() }}</span>
+      <span class="stat-label">article(s)</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">{{ doneCount() }}</span>
+      <span class="stat-label">terminé(s)</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">{{ count() - doneCount() }}</span>
+      <span class="stat-label">en cours</span>
+    </div>
+  </div>
+
+  <!-- Formulaire d'ajout -->
+  <form class="add-form" (submit)="add(); $event.preventDefault()">
+    <input class="input" type="text" placeholder="Titre de l'article…" [(ngModel)]="newTitle" name="newTitle"
+      required />
+
+    <select class="input select" [(ngModel)]="newPriority" name="newPriority">
+      <option value="low">🟢 Basse</option>
+      <option value="medium">🟡 Moyenne</option>
+      <option value="high">🔴 Haute</option>
+    </select>
+
+    <input class="input" type="date" [(ngModel)]="newDueDate" name="newDueDate" />
+
+    <button class="btn btn-primary" type="submit">➕ Ajouter</button>
+  </form>
+
+  <!-- Liste des articles -->
+  @if (articles().length === 0) {
+  <p class="empty">📭 Aucun article — ajoutez-en un ci-dessus !</p>
+  } @else {
+  <ul class="article-list">
+    @for (article of articles(); track article.id) {
+    <li class="article-item" [class.done]="article.completed">
+
+      <!-- Checkbox → toggle via signal.update() -->
+      <input type="checkbox" [checked]="article.completed" (change)="toggle(article.id)" />
+
+      <span class="article-title">
+        <!-- uppercase pipe sur le titre -->
+        {{ article.title | uppercase }}
+      </span>
+
+      <span class="badge" [class]="'priority-' + article.priority">
+        {{ article.priority }}
+      </span>
+
+      @if (article.dueDate) {
+      <!-- date pipe jj/mm/aaaa -->
+      <span class="due">📅 {{ article.dueDate | date:'dd/MM/yyyy' }}</span>
+      }
+
+      <button class="btn-icon" (click)="remove(article.id)" title="Supprimer">🗑️</button>
+    </li>
+    }
+  </ul>
+
+  <button class="btn btn-danger mt" (click)="clear()">🗑️ Vider tous les articles</button>
+  }
+
+
+
+</section>
