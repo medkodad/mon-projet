@@ -1,0 +1,46 @@
+<section class="task-page">
+  <!-- Carte 1 : Contrôle du titre (Interpolation, Event & Property Binding) -->
+  <div class="card">
+    <div class="card-header">
+      <h2>✅ {{ title || 'Aucun titre' }}</h2>
+      <span class="badge">{{ count() }} tâche(s)</span>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" (click)="rename()">✏️ Rename</button>
+      <button class="btn btn-danger" [disabled]="!canDelete" (click)="deleteTitle()">🗑️ Delete Title</button>
+    </div>
+  </div>
+
+  <!-- Carte 2 : Gestion des tâches avec Signals + ColorPipe -->
+  <div class="card">
+    <div class="card-header">
+      <h3>📋 Liste des tâches</h3>
+      <div class="actions">
+        <button class="btn btn-success" (click)="addTask()">➕ Add Task</button>
+        <button class="btn btn-danger" [disabled]="count() === 0" (click)="deleteAllTask()">🧹 Delete All</button>
+      </div>
+    </div>
+
+    @if (tasks().length > 0) {
+      <ul class="task-list">
+        @for (item of tasks(); track item.id) {
+          <li class="task-item">
+            <span class="task-id">#{{ item.id }}</span>
+            <span class="task-title" [style.color]="item.title | color">
+              {{ item.title | uppercase }}
+            </span>
+            <span class="task-date">📅 {{ item.date | date:'dd/MM/yyyy HH:mm' }}</span>
+            <button class="btn-icon" (click)="removeTask(item.id)" title="Supprimer">✕</button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="empty">📭 Empty task for now — cliquez sur "Add Task" pour commencer !</p>
+    }
+
+    <p class="tip">
+      🎨 <strong>ColorPipe</strong> : vert si ≤ 10 caractères, rouge si &gt; 10 caractères.
+    </p>
+  </div>
+</section>
